@@ -119,7 +119,7 @@ window.qBittorrent.TorrentContent ??= (() => {
 			: FilePriority.Ignored;
 		const id = checkbox.getAttribute("data-id");
 		const fileId = Number(checkbox.getAttribute("data-file-id"));
-		if (!id || !Number.isInteger(fileId) || fileId < 0) return;
+		if (!id || !Number.isInteger(fileId) || fileId < -1) return;
 
 		const rows = getAllChildren(id, fileId);
 		if (rows.rowIds.length === 0) return;
@@ -135,7 +135,7 @@ window.qBittorrent.TorrentContent ??= (() => {
 		const priority = combobox.value;
 		const id = combobox.getAttribute("data-id");
 		const fileId = Number(combobox.getAttribute("data-file-id"));
-		if (!id || !Number.isInteger(fileId) || fileId < 0) return;
+		if (!id || !Number.isInteger(fileId) || fileId < -1) return;
 
 		const rows = getAllChildren(id, fileId);
 		if (rows.rowIds.length === 0) return;
